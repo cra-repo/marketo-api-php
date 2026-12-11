@@ -10,5 +10,5 @@ class Form
 {
     use ApiTrait;
 
-    // We don't need any fields other than 'name' so far. 
+    // We don't need any fields other than 'name' so far.
 }

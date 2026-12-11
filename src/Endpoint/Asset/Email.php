@@ -163,7 +163,8 @@ class Email implements EndpointInterface
     }
 
     /**
-     * Sends a sample email to the given email address. Leads may be impersonated to populate data for tokens and dynamic content. Required Permissions: Read-Write Assets
+     * Sends a sample email to the given email address. Leads may be impersonated to populate data for tokens
+     * and dynamic content. Required Permissions: Read-Write Assets
      * @link https://developers.marketo.com/rest-api/endpoint-reference/asset-endpoint-reference/#!/Emails/sendSampleEmailUsingPOST
      *
      * @param int $id
