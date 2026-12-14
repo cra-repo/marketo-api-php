@@ -10,6 +10,7 @@ use Cra\MarketoApi\Client;
 use Cra\MarketoApiTest\Support\MockHttpClient;
 use Exception;
 use GuzzleHttp\Psr7\Response as HttpResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -39,9 +40,7 @@ class ClientTokenTest extends TestCase
         $this->assertTrue($client->hasTokenExpired());
     }
 
-    /**
-     * @dataProvider invalidExpiresInProvider
-     */
+    #[DataProvider('invalidExpiresInProvider')]
     public function testAuthenticateRejectsInvalidExpiresIn(array $authBody): void
     {
         $client = $this->createClient([self::json($authBody)]);
@@ -52,7 +51,7 @@ class ClientTokenTest extends TestCase
         $client->authenticate();
     }
 
-    public function invalidExpiresInProvider(): array
+    public static function invalidExpiresInProvider(): array
     {
         return [
             'missing' => [['access_token' => 'TOKEN']],
@@ -97,9 +96,7 @@ class ClientTokenTest extends TestCase
         $this->assertCount(2, MockHttpClient::$history);
     }
 
-    /**
-     * @dataProvider tokenRejectedErrorCodeProvider
-     */
+    #[DataProvider('tokenRejectedErrorCodeProvider')]
     public function testRequestReauthenticatesAndRetriesOnceWhenTokenRejected($errorCode): void
     {
         $client = $this->createClient([
@@ -116,7 +113,7 @@ class ClientTokenTest extends TestCase
         $this->assertFalse($client->hasTokenExpired());
     }
 
-    public function tokenRejectedErrorCodeProvider(): array
+    public static function tokenRejectedErrorCodeProvider(): array
     {
         return [
             'access token invalid (601)' => ['601'],
